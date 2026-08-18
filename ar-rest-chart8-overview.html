@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>حجم قطاع خدمات الغذاء والمشروبات في مصر</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#378ADD;--coral:#D85A30;--teal:#1D9E75;--amber:#BA7517;--gray:#888780;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Tajawal",sans-serif;background:#fff;color:#2c2c2a;direction:rtl;}
+  #root{padding:clamp(12px,3vw,20px);}
+  .hdr{border-right:3px solid #378ADD;padding-right:10px;margin-bottom:10px;}
+  .tag{font-size:clamp(9px,2vw,10px);font-weight:700;letter-spacing:.06em;color:var(--gray);margin-bottom:2px;}
+  .title{font-size:clamp(13px,3.5vw,15px);font-weight:700;line-height:1.4;margin-bottom:2px;}
+  .subtitle{font-size:clamp(11px,2.5vw,12px);color:#5f5e5a;}
+  .callout{background:#f1efe8;border-right:3px solid #378ADD;padding:8px 11px;font-size:clamp(11px,2.5vw,12px);color:#5f5e5a;line-height:1.6;margin:9px 0;font-style:italic;}
+  .source{font-size:clamp(9px,2vw,10px);color:var(--gray);margin-top:10px;line-height:1.4;text-align:right;}
+  .cards{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .card{flex:1;min-width:min(100px,44%);border-radius:8px;padding:clamp(9px,2.5vw,12px) clamp(10px,3vw,13px);}
+  @media(prefers-color-scheme:dark){
+    body{background:#1a1a18;color:#d3d1c7;}
+    .callout{background:#2c2c2a;color:#b4b2a9;}
+    .subtitle,.source{color:#b4b2a9;}
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="hdr">
+    <p class="tag">زاوية ثالثة · إنفوجرافيك ⑧ من ⑧</p>
+    <p class="title">حجم قطاع خدمات الغذاء والمشروبات في مصر</p>
+    <p class="subtitle">180,585 منشأة — 709,967 مشتغل — 4.7% من إجمالي المنشآت</p>
+  </div>
+  <div class="callout">"180 ألف مطعم ومقهى و710 آلاف عامل — قطاع بحجم مدينة كاملة، لكن بلا رقابة تتناسب مع حجمه"</div>
+  
+<div class="cards" style="margin-bottom:14px">
+  <div class="card" style="background:#eef4fb;text-align:center">
+    <p style="font-size:clamp(9px,2.2vw,10px);color:#5f5e5a;margin-bottom:3px">عدد المنشآت</p>
+    <p style="font-size:clamp(18px,5vw,24px);font-weight:800;color:#378ADD" id="v1">0</p>
+    <p style="font-size:clamp(9px,2vw,10px);color:#888780;margin-top:1px">منشأة</p>
+  </div>
+  <div class="card" style="background:#edf7f3;text-align:center">
+    <p style="font-size:clamp(9px,2.2vw,10px);color:#5f5e5a;margin-bottom:3px">المشتغلون</p>
+    <p style="font-size:clamp(18px,5vw,24px);font-weight:800;color:#1D9E75" id="v2">0</p>
+    <p style="font-size:clamp(9px,2vw,10px);color:#888780;margin-top:1px">شخص</p>
+  </div>
+</div>
+<div class="cards" style="margin-bottom:12px">
+  <div class="card" style="background:#f1efe8;text-align:center">
+    <p style="font-size:clamp(9px,2.2vw,10px);color:#5f5e5a;margin-bottom:3px">متوسط العمالة</p>
+    <p style="font-size:clamp(18px,5vw,24px);font-weight:800;color:#BA7517">3.9 أشخاص</p>
+    <p style="font-size:clamp(9px,2vw,10px);color:#888780;margin-top:1px">للمنشأة الواحدة</p>
+  </div>
+  <div class="card" style="background:#eef4fb;text-align:center">
+    <p style="font-size:clamp(9px,2.2vw,10px);color:#5f5e5a;margin-bottom:3px">من إجمالي المنشآت</p>
+    <p style="font-size:clamp(18px,5vw,24px);font-weight:800;color:#378ADD">4.7%</p>
+    <p style="font-size:clamp(9px,2vw,10px);color:#888780;margin-top:1px">من 3.8 مليون منشأة</p>
+  </div>
+</div>
+<div style="background:#2c2c2a;border-radius:8px;padding:clamp(10px,3vw,13px)">
+  <p style="font-size:clamp(9px,2vw,10px);font-weight:700;color:#378ADD;margin-bottom:6px">المقارنة مع التفتيش</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div style="flex:1;min-width:min(100px,44%)">
+      <p style="font-size:clamp(9px,2vw,10px);color:rgba(255,255,255,.45);margin-bottom:2px">منشآت الغذاء</p>
+      <p style="font-size:clamp(14px,4vw,18px);font-weight:800;color:#fff">180,585</p>
+    </div>
+    <div style="flex:1;min-width:min(100px,44%)">
+      <p style="font-size:clamp(9px,2vw,10px);color:rgba(255,255,255,.45);margin-bottom:2px">شمله التفتيش (كل القطاعات)</p>
+      <p style="font-size:clamp(14px,4vw,18px);font-weight:800;color:#D85A30">251,639 فقط</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var s=null;
+  function cu(ts){if(!s)s=ts;var p=Math.min((ts-s)/900,1),e=1-Math.pow(1-p,3);
+    document.getElementById("v1").textContent=Math.round(e*180585).toLocaleString("ar-EG");
+    document.getElementById("v2").textContent=Math.round(e*709967).toLocaleString("ar-EG");
+    if(p<1)requestAnimationFrame(cu);else{document.getElementById("v1").textContent="180,585";document.getElementById("v2").textContent="709,967";}
+  }
+  setTimeout(function(){requestAnimationFrame(cu);},100);
+})();
+</script>
+  <p class="source">المصدر: التعداد الاقتصادي 2022/2023 — الجهاز المركزي للتعبئة العامة والإحصاء</p>
+</div>
+<script>
+(function(){
+  function notify(){var h=document.getElementById("root").offsetHeight;window.parent.postMessage({type:"chartResize",height:h},"*");}
+  setTimeout(notify,1400);window.addEventListener("resize",notify);
+  try{new ResizeObserver(function(){setTimeout(notify,80);}).observe(document.body);}catch(e){}
+})();
+</script>
+</body></html>

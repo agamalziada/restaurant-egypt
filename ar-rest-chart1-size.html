@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>توزيع منشآت خدمات الغذاء والمشروبات حسب حجم العمالة</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#378ADD;--coral:#D85A30;--teal:#1D9E75;--amber:#BA7517;--gray:#888780;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Tajawal",sans-serif;background:#fff;color:#2c2c2a;direction:rtl;}
+  #root{padding:clamp(12px,3vw,20px);}
+  .hdr{border-right:3px solid #378ADD;padding-right:10px;margin-bottom:10px;}
+  .tag{font-size:clamp(9px,2vw,10px);font-weight:700;letter-spacing:.06em;color:var(--gray);margin-bottom:2px;}
+  .title{font-size:clamp(13px,3.5vw,15px);font-weight:700;line-height:1.4;margin-bottom:2px;}
+  .subtitle{font-size:clamp(11px,2.5vw,12px);color:#5f5e5a;}
+  .callout{background:#f1efe8;border-right:3px solid #378ADD;padding:8px 11px;font-size:clamp(11px,2.5vw,12px);color:#5f5e5a;line-height:1.6;margin:9px 0;font-style:italic;}
+  .source{font-size:clamp(9px,2vw,10px);color:var(--gray);margin-top:10px;line-height:1.4;text-align:right;}
+  .cards{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .card{flex:1;min-width:min(100px,44%);border-radius:8px;padding:clamp(9px,2.5vw,12px) clamp(10px,3vw,13px);}
+  @media(prefers-color-scheme:dark){
+    body{background:#1a1a18;color:#d3d1c7;}
+    .callout{background:#2c2c2a;color:#b4b2a9;}
+    .subtitle,.source{color:#b4b2a9;}
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="hdr">
+    <p class="tag">زاوية ثالثة · إنفوجرافيك ① من ⑧</p>
+    <p class="title">توزيع منشآت خدمات الغذاء والمشروبات حسب حجم العمالة</p>
+    <p class="subtitle">180,585 منشأة — 19 من كل 20 تضم أقل من 10 عمال</p>
+  </div>
+  <div class="callout">"19 من كل 20 مطعمًا أو مقهى في مصر يضم أقل من عشرة عمال — هذا يُفسّر لماذا لا يصله التفتيش أو التنظيم النقابي"</div>
+  
+<div style="display:flex;align-items:center;gap:clamp(12px,4vw,20px);flex-wrap:wrap">
+  <div style="position:relative;width:clamp(150px,40vw,170px);height:clamp(150px,40vw,170px);flex-shrink:0"><canvas id="c"></canvas></div>
+  <div id="leg" style="display:flex;flex-direction:column;gap:9px;flex:1;min-width:min(145px,100%)"></div>
+</div>
+<div style="margin-top:10px;background:#eef4fb;border-radius:7px;padding:9px 12px">
+  <p style="font-size:clamp(11px,2.8vw,12px);color:#5f5e5a">المنشآت التي تضم أقل من 10 عمال: <strong style="color:#378ADD">95.5%</strong> — وترتفع إلى <strong style="color:#378ADD">98.9%</strong> بإضافة الفئة 10–19</p>
+</div>
+<script>
+(function(){
+  var dk=matchMedia("(prefers-color-scheme:dark)").matches;
+  var blue=dk?"#85B7EB":"#378ADD",teal=dk?"#5DCAA5":"#1D9E75",
+      amber=dk?"#FAC775":"#BA7517",gray=dk?"#B4B2A9":"#888780";
+  var labels=["1–4 عمال (76.3%)","5–9 عمال (19.2%)","10–19 عاملًا (3.4%)","20 فأكثر (1.1%)"];
+  var values=[137716,34700,6153,2016];
+  var pcts=["76.3%","19.2%","3.4%","1.1%"];
+  var colors=[blue,teal,amber,gray];
+  new Chart(document.getElementById("c"),{type:"doughnut",
+    data:{labels:labels,datasets:[{data:values,backgroundColor:colors,borderWidth:3,borderColor:dk?"#1a1a18":"#fff",hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:"60%",animation:{animateRotate:true,animateScale:true,duration:1000,easing:"easeOutQuart"},
+    plugins:{legend:{display:false},tooltip:{backgroundColor:dk?"#2c2c2a":"#fff",borderColor:dk?"rgba(255,255,255,.1)":"rgba(0,0,0,.08)",borderWidth:1,titleColor:dk?"#d3d1c7":"#2c2c2a",bodyColor:dk?"#b4b2a9":"#5f5e5a",padding:10,titleFont:{family:"Tajawal"},bodyFont:{family:"Tajawal"},callbacks:{label:function(c){return " "+c.raw.toLocaleString("ar-EG")+" منشأة";}}}}}
+  });
+  var leg=document.getElementById("leg");
+  var shortLabels=["1–4 عمال","5–9 عمال","10–19 عاملًا","20 فأكثر"];
+  shortLabels.forEach(function(l,i){
+    leg.innerHTML+="<div style='display:flex;align-items:center;gap:7px'>"
+      +"<span style='width:9px;height:9px;border-radius:2px;background:"+colors[i]+";flex-shrink:0'></span>"
+      +"<span style='font-size:clamp(10px,2.5vw,11px);color:#5f5e5a;flex:1'>"+l+"</span>"
+      +"<span style='font-size:clamp(12px,3vw,13px);font-weight:700;color:"+colors[i]+"'>"+pcts[i]+"</span></div>";
+  });
+})();
+</script>
+  <p class="source">المصدر: التعداد الاقتصادي 2022/2023 — الجهاز المركزي للتعبئة العامة والإحصاء</p>
+</div>
+<script>
+(function(){
+  function notify(){var h=document.getElementById("root").offsetHeight;window.parent.postMessage({type:"chartResize",height:h},"*");}
+  setTimeout(notify,1400);window.addEventListener("resize",notify);
+  try{new ResizeObserver(function(){setTimeout(notify,80);}).observe(document.body);}catch(e){}
+})();
+</script>
+</body></html>
